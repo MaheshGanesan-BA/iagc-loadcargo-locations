@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  ssl:
+    trust-store: classpath:mockservicetruststore.jks
+    trust-store-password: changeit
+    enabled: false
+
+
+spring:
+  profiles:
+    active: local
+  application:
+    name: locations
+
+cargo:
+  env: local
+  local:
+    db:
+      OPSDB:
+        url: jdbc:oracle:thin:@o2111d1.operadb-dev.int.iag.cloud:1521/o2111d1
+        username: OH01
+        password: Aws2022#123
+      SIPDB:
+        url: jdbc:oracle:thin:@drs6r.sipcore-shared-prl.int.iag.cloud:1521/DRS6R
+        username: RDU_LOC_IMP
+        password: blob1234
+      WCSDDB:
+        url: jdbc:oracle:thin:@wc32.worcg.uat.int.iag.cloud:1521/WC32
+        username: wasp
+        password: bloater00
+  db:
+    region: us-east-1
+    use-iam-auth: false
+    names: OPSDB, SIPDB, WCSDDB
+    primary: OPSDB
+

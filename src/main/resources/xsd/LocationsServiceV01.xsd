@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.ba.com/schema/rdu/LocationsServiceV01" version="01.00" xmlns:LS="http://www.ba.com/schema/rdu/LocationsServiceV01" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.CalendarDate -->
+	<xs:element name="CalendarDate" type="LS:CalendarDate"/>
+	<xs:complexType name="CalendarDate">
+		<xs:sequence>
+			<xs:element name="CalendarDate" type="xs:dateTime" minOccurs="0"/>
+			<xs:element name="DateCommentText" type="xs:string" minOccurs="0"/>
+			<xs:element name="DayOfMonthNumber" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:positiveInteger">
+               </xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DayOfYearNumber" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:positiveInteger">
+               </xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="JulianDayNumber" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:positiveInteger">
+               </xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.CalendarDateRange -->
+	<xs:element name="CalendarDateRange" type="LS:CalendarDateRange"/>
+	<xs:complexType name="CalendarDateRange">
+		<xs:sequence>
+			<xs:element name="startDate" type="LS:CalendarDate"/>
+			<xs:element name="endDate" type="LS:CalendarDate"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.CustomHeaderParameters -->
+	<xs:element name="CustomHeaderParameters" type="LS:CustomHeaderParameters"/>
+	<xs:complexType name="CustomHeaderParameters">
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string" minOccurs="0"/>
+			<xs:element name="Value" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.Errors -->
+	<xs:element name="Errors" type="LS:Errors"/>
+	<xs:complexType name="Errors">
+		<xs:sequence>
+			<xs:element name="SIPError" type="LS:SIPError" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.ExtensionType -->
+	<xs:element name="ExtensionType" type="LS:ExtensionType"/>
+	<xs:complexType name="ExtensionType">
+		<xs:annotation>
+			<xs:documentation>
+This complex type is used to add any elements that will be used in the future. Any future elements that may be needed can be added here.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:any namespace="##targetNamespace" processContents="lax" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.FilterCode -->
+	<xs:simpleType name="FilterCode">
+		<xs:annotation>
+			<xs:documentation>
+This Simple type contains all possible location filter Codes.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Country"/>
+			<xs:enumeration value="State"/>
+			<xs:enumeration value="County"/>
+			<xs:enumeration value="City"/>
+			<xs:enumeration value="Station"/>
+			<xs:enumeration value="Facility"/>
+			<xs:enumeration value="NextLevel"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.GeographicCoordinates -->
+	<xs:element name="GeographicCoordinates" type="LS:GeographicCoordinates"/>
+	<xs:complexType name="GeographicCoordinates">
+		<xs:annotation>
+			<xs:documentation>
+This class contains the Geographic coordinates for the paticular Location.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LatitudeDegreesNumber" type="xs:decimal" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Specify the latitude in number of degrees minutes and seconds.
+A degree is divided into 60 minutes. One minute can be further divided into 60 seconds. Each degree of longitude is sub-divided into 60 minutes, each of which divided into 60 seconds. An example of a latitude specified in this way is 23&#176; 27? 30&quot; N. For higher precision, the seconds are specified with a decimal fraction. An alternative representation uses degrees and minutes, where parts of a minute are expressed in decimal notation with a fraction, thus: 23&#176; 27.500? N. Degrees may also be expressed as a decimal fraction: 23.45833&#176; N. A degree is divided into 60 minutes. One minute can be further divided into 60 seconds.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LatitudeDirectionCode" type="LS:LatitudeDirectionCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Latitude Direction Code
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LongitudeDegreesNumber" type="xs:decimal" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Specify the longitude in number of degrees minutes and seconds.
+A degree is divided into 60 minutes. One minute can be further divided into 60 seconds. Each degree of longitude is sub-divided into 60 minutes, each of which divided into 60 seconds. A longitude is thus specified in sexagesimal notation as 23&#176; 27? 30&quot; E. For higher precision, the seconds are specified with a decimal fraction. An alternative representation uses degrees and minutes, where parts of a minute are expressed in decimal notation with a fraction, thus: 23&#176; 27.500? E. Degrees may also be expressed as a decimal fraction: 23.45833&#176; E.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LongitudeDirectionCode" type="LS:LongitudeDirectionCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Longitude Direction Code
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.Headers -->
+	<xs:element name="Headers" type="LS:Headers"/>
+	<xs:complexType name="Headers">
+		<xs:sequence>
+			<xs:element name="CustomHeaderParameters" type="LS:CustomHeaderParameters" minOccurs="0" maxOccurs="999"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.InternationalLocationCodes -->
+	<xs:element name="InternationalLocationCodes" type="LS:InternationalLocationCodes"/>
+	<xs:complexType name="InternationalLocationCodes">
+		<xs:annotation>
+			<xs:documentation>
+This Class Contains the international codes that are unique reference for a particular location.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ISOCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+The ISO Code for the location
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="3"/>
+						<xs:pattern value="([A-Z]+)"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ICAOCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+The International code assigned to each airport by ICAO.
+
+Example: EGLL (London Heathrow), KLAX (Los Angeles International), etc.
+
+Comprises a country or region prefix followed by an airport code. In the US, the airport codes are the same as used by IATA.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="([A-Z]{4})"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IATACode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+The International three letter alphabetic code assigned to each airport by IATA.
+
+Example: ATL, SFO, LHR, LAX, etc.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="([A-Z]{3,5})"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IATANumber" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+The IATA Number for the location
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:positiveInteger">
+               </xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IATAAreaCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+IATA Area Code for the location
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="([A-Za-z0-9]{1})"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IATARegionCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+IATA Region Code for the location
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:pattern value="([A-Za-z0-9]{1})"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Extension" type="LS:ExtensionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LatitudeDirectionCode -->
+	<xs:simpleType name="LatitudeDirectionCode">
+		<xs:annotation>
+			<xs:documentation>
+This Simple type contains all possible latitude direction Codes.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="North"/>
+			<xs:enumeration value="South"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.Location -->
+	<xs:element name="Location" type="LS:Location"/>
+	<xs:complexType name="Location">
+		<xs:annotation>
+			<xs:documentation>
+This Class will give the hierarchy of details for locations.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LocationInformation" type="LS:LocationInformation" maxOccurs="999"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LocationDetails -->
+	<xs:element name="LocationDetails" type="LS:LocationDetails"/>
+	<xs:complexType name="LocationDetails">
+		<xs:annotation>
+			<xs:documentation>
+This class contains Location details with Filtercode .
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="FilterCode" type="LS:FilterCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Level of data required in the response. Can have the values.
+NextLevel - Retrieve only the Next lower level in the hierarchy
+Country - Return only the countries (eg: GA - Countries)
+State - Return only the States (Eg: GA to States or Countries to States)
+County - Return only the counties (Eg: GA to Counties or Countries to Counties or States to Counties)
+City - Return only the Cities
+Station - Return only the Stations
+Facility - Return only the Facilities
+
+If this optional field is not specified then the default will be taken as NEXT
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LocationIdentifier" type="LS:LocationIdentifier"/>
+			<xs:element name="Extension" type="LS:ExtensionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LocationIdentifier -->
+	<xs:element name="LocationIdentifier" type="LS:LocationIdentifier"/>
+	<xs:complexType name="LocationIdentifier">
+		<xs:annotation>
+			<xs:documentation>
+Identities for a particular LOCATION.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LocationType" type="LS:LocationType">
+				<xs:annotation>
+					<xs:documentation>
+Uniquely identifies a LOCATION TYPE.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="LocationName" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Unique name for particular Location.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="200"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="LocationCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+Unique Code for particular Location.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="5"/>
+						<xs:pattern value="([A-Za-z0-9]+)"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LocationInformation -->
+	<xs:element name="LocationInformation" type="LS:LocationInformation"/>
+	<xs:complexType name="LocationInformation">
+		<xs:annotation>
+			<xs:documentation>
+This Class will give the hierarchy of details for a specific location.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="BAStationIndicator" type="xs:boolean" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+BA Station Indicator - Data Specific to Stations defined in CRT. Can have values 0 or 1, where 1 is for stations which appear in the current BA mainline schedule.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="GeographicCoordinates" type="LS:GeographicCoordinates" minOccurs="0"/>
+			<xs:element name="LocationIdentifier" type="LS:LocationIdentifier"/>
+			<xs:element name="InternationalLocationCodes" type="LS:InternationalLocationCodes" minOccurs="0"/>
+			<xs:element name="Extension" type="LS:ExtensionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LocationTimeZone -->
+	<xs:element name="LocationTimeZone" type="LS:LocationTimeZone"/>
+	<xs:complexType name="LocationTimeZone">
+		<xs:annotation>
+			<xs:documentation>
+This Class gives the TimeZones of a specific location.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LocationIdentifier" type="LS:LocationIdentifier"/>
+			<xs:element name="TimeZoneInformation" type="LS:TimeZoneInformation" maxOccurs="99"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LocationType -->
+	<xs:simpleType name="LocationType">
+		<xs:annotation>
+			<xs:documentation>
+This Simple type contains possible location types.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="City"/>
+			<xs:enumeration value="Country"/>
+			<xs:enumeration value="County"/>
+			<xs:enumeration value="Facility"/>
+			<xs:enumeration value="GeographicalArea"/>
+			<xs:enumeration value="State"/>
+			<xs:enumeration value="Station"/>
+			<xs:enumeration value="Terminal"/>
+			<xs:enumeration value="Territory"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.LongitudeDirectionCode -->
+	<xs:simpleType name="LongitudeDirectionCode">
+		<xs:annotation>
+			<xs:documentation>
+This Simple type contains all possible longitude direction Codes.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="East"/>
+			<xs:enumeration value="West"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.SIPError -->
+	<xs:element name="SIPError" type="LS:SIPError"/>
+	<xs:complexType name="SIPError">
+		<xs:sequence>
+			<xs:element name="ErrorCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="UUID" type="xs:string" minOccurs="0"/>
+			<xs:element name="SupplementaryInfo" type="xs:string" minOccurs="0"/>
+			<xs:element name="Timestamp" type="xs:dateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.TimeZone -->
+	<xs:element name="TimeZone" type="LS:TimeZone"/>
+	<xs:complexType name="TimeZone">
+		<xs:annotation>
+			<xs:documentation>
+The time zone for particular locations around the world.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TimeZoneCode">
+				<xs:annotation>
+					<xs:documentation>
+The unique code for a time zone.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="5"/>
+						<xs:pattern value="([A-Za-z0-9]+)"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="TimeZoneName">
+				<xs:annotation>
+					<xs:documentation>
+The name of the time zone.
+               </xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="30"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DSTIndicator" type="xs:boolean">
+				<xs:annotation>
+					<xs:documentation>
+Indicator to identify whether Daylight Saving Time (DST) is in effect for a given date range.
+Mention true if DST is in effect.
+Mention false if DST is not in effect.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="UTCOffset" type="xs:integer">
+				<xs:annotation>
+					<xs:documentation>
+The delta between UTC (Coordinated Universal Time) and the time in the time zone.
+               </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.TimeZoneInformation -->
+	<xs:element name="TimeZoneInformation" type="LS:TimeZoneInformation"/>
+	<xs:complexType name="TimeZoneInformation">
+		<xs:annotation>
+			<xs:documentation>
+This Class gives the TimeZone information and its effective UTC dates.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TimeZone" type="LS:TimeZone"/>
+			<xs:element name="EffectiveUTCCalendarDateRange" type="LS:CalendarDateRange"/>
+			<xs:element name="Extension" type="LS:ExtensionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.TimeZoneQuery -->
+	<xs:element name="TimeZoneQuery" type="LS:TimeZoneQuery"/>
+	<xs:complexType name="TimeZoneQuery">
+		<xs:annotation>
+			<xs:documentation>
+This class Location details with filter for timezone.
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LocationIdentifier" type="LS:LocationIdentifier"/>
+			<xs:element name="CalendarDate" type="LS:CalendarDate" minOccurs="0"/>
+			<xs:element name="Extension" type="LS:ExtensionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.ViewLocationDetailsRequest -->
+	<xs:element name="ViewLocationDetailsRequest" type="LS:ViewLocationDetailsRequest"/>
+	<xs:complexType name="ViewLocationDetailsRequest">
+		<xs:annotation>
+			<xs:documentation>
+This class contains request elements for ViewlocationDetails Operation
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="LocationDetails" type="LS:LocationDetails" maxOccurs="20"/>
+			<xs:element name="Headers" type="LS:Headers" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.ViewLocationDetailsResponse -->
+	<xs:element name="ViewLocationDetailsResponse" type="LS:ViewLocationDetailsResponse"/>
+	<xs:complexType name="ViewLocationDetailsResponse">
+		<xs:annotation>
+			<xs:documentation>
+This class contains response elements for ViewlocationDetails Operation
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Errors" type="LS:Errors" minOccurs="0"/>
+			<xs:element name="Location" type="LS:Location" minOccurs="0" maxOccurs="20"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.ViewTimeZoneDetailsRequest -->
+	<xs:element name="ViewTimeZoneDetailsRequest" type="LS:ViewTimeZoneDetailsRequest"/>
+	<xs:complexType name="ViewTimeZoneDetailsRequest">
+		<xs:annotation>
+			<xs:documentation>
+This class contains request elements for ViewTimeZoneDetails Operation
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TimeZoneQuery" type="LS:TimeZoneQuery" maxOccurs="20"/>
+			<xs:element name="Headers" type="LS:Headers" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!-- The type: locationsservicev01.com.ba.schema.rdu.locationsServiceV01.ViewTimeZoneDetailsResponse -->
+	<xs:element name="ViewTimeZoneDetailsResponse" type="LS:ViewTimeZoneDetailsResponse"/>
+	<xs:complexType name="ViewTimeZoneDetailsResponse">
+		<xs:annotation>
+			<xs:documentation>
+This class contains response elements for ViewTimeZoneDetails Operation
+         </xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Errors" type="LS:Errors" minOccurs="0"/>
+			<xs:element name="LocationTimeZone" type="LS:LocationTimeZone" minOccurs="0" maxOccurs="20"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
